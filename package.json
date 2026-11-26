@@ -1,0 +1,14 @@
+{
+  "name": "taskbloom",
+  "version": "1.0.0",
+  "description": "Intelligent task scheduling and resource allocation with Greedy and Dynamic Programming algorithms.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "cli": "node src/cli.js",
+    "dashboard": "node src/server.js",
+    "demo": "node src/cli.js demo"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}

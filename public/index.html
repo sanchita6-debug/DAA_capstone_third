@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskBloom — Intelligent Scheduler</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">✿</span><span>task<span class="brand-light">bloom</span></span></div>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav" href="#tasks">☷ <span>All tasks</span></a>
+      <a class="nav" href="#results">⌁ <span>Scheduling results</span></a>
+      <div class="side-bottom"><div class="status-dot"></div><span>Local workspace</span><small>v1.0.0</small></div>
+    </aside>
+    <main class="main" id="overview">
+      <header class="topbar"><div><div class="eyebrow">YOUR PRODUCTIVITY, IN BLOOM</div><h1>Good work starts with a plan.</h1><p class="muted">Schedule smarter. Make every resource count.</p></div><div class="top-actions"><button class="btn ghost" id="demoBtn">Load demo data</button><button class="btn primary" id="openAdd">＋ Add task</button></div></header>
+      <section class="stats">
+        <article class="stat-card"><div class="stat-head">TOTAL TASKS <span>▤</span></div><div class="stat-value" id="totalTasks">0</div><div class="stat-note">In your task list</div></article>
+        <article class="stat-card"><div class="stat-head">RESOURCE CAPACITY <span>◈</span></div><div class="stat-value"><span id="capacityValue">3</span><small> units</small></div><div class="stat-note">Available at the same time</div></article>
+        <article class="stat-card"><div class="stat-head">GREEDY PRIORITY <span>↗</span></div><div class="stat-value" id="greedyScore">—</div><div class="stat-note">Selected task priority</div></article>
+        <article class="stat-card"><div class="stat-head">DP PRIORITY <span>✧</span></div><div class="stat-value" id="dpScore">—</div><div class="stat-note">Optimal single-lane score</div></article>
+      </section>
+      <section class="content-grid">
+        <article class="panel task-panel" id="tasks">
+          <div class="panel-heading"><div><h2>Task list</h2><p class="muted">Your activities and their requirements</p></div><button class="text-btn" id="clearBtn">Clear all</button></div>
+          <div class="table-wrap"><table><thead><tr><th>TASK</th><th>TIME</th><th>PRIORITY</th><th>RESOURCES</th><th></th></tr></thead><tbody id="taskRows"><tr><td colspan="5" class="empty">No tasks yet. Add a task or load demo data.</td></tr></tbody></table></div>
+        </article>
+        <article class="panel settings-panel">
+          <div class="panel-heading"><div><h2>Resource settings</h2><p class="muted">Set your available resource units</p></div><span class="gear">⚙</span></div>
+          <label for="capacityInput">Total resource capacity</label><div class="capacity-row"><input id="capacityInput" type="number" min="1" max="50" value="3"><button class="btn dark" id="saveCapacity">Save</button></div>
+          <div class="tip"><span>✦</span><div><b>Scheduling tip</b><p>Greedy works with multiple resource units. DP finds the best priority score for one resource lane.</p></div></div>
+        </article>
+      </section>
+      <section class="panel results-panel" id="results">
+        <div class="panel-heading"><div><h2>Algorithm comparison</h2><p class="muted">See how each approach performs on your tasks</p></div><button class="btn primary" id="compareBtn">Run comparison ↗</button></div>
+        <div class="comparison" id="comparison">
+          <div class="algo-card"><div class="algo-title"><span class="algo-icon green">↗</span><div><b>Greedy algorithm</b><small>Priority-density heuristic</small></div></div><div class="placeholder">Run comparison to see results</div></div>
+          <div class="algo-card"><div class="algo-title"><span class="algo-icon purple">✧</span><div><b>Dynamic programming</b><small>Weighted interval scheduling</small></div></div><div class="placeholder">Run comparison to see results</div></div>
+        </div>
+        <div class="results-foot"><span>ⓘ Execution time is measured locally in milliseconds.</span><span>DP excludes tasks requiring more than one resource unit.</span></div>
+      </section>
+      <footer>✿ <b>TaskBloom</b> <span>Made for focused work · Local data stays on your machine</span></footer>
+    </main>
+  </div>
+  <dialog id="taskDialog">
+    <form id="taskForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">GROW YOUR PLAN</div><h2>Add a new task</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
+      <label>Task title<input name="title" required maxlength="80" placeholder="e.g. Prepare project presentation"></label>
+      <div class="form-row"><label>Start time<input name="start" type="time" required value="09:00"></label><label>Finish time<input name="finish" type="time" required value="10:00"></label></div>
+      <div class="form-row"><label>Priority <small>(1 low — 10 high)</small><input name="priority" type="number" min="1" max="10" required value="7"></label><label>Resources needed<input name="resources" type="number" min="1" max="50" required value="1"></label></div>
+      <label>Description <small>(optional)</small><textarea name="description" rows="2" placeholder="What needs to get done?"></textarea></label>
+      <p class="form-error" id="formError"></p><button class="btn primary full" type="submit">Add to my tasks</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body></html>
